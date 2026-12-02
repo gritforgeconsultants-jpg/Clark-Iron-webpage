@@ -87,7 +87,10 @@ body {
 }
 
 .logo {
+    position: relative;
     flex-shrink: 0;
+    width: 357px;
+    max-width: 100%;
 }
 
 .logo a {
@@ -95,12 +98,19 @@ body {
 }
 
 .logo-img {
-    height: 115px;
-    max-height: 115px;
-    width: auto;
-    max-width: 400px;
     display: block;
-    object-fit: contain;
+    width: 100%;
+    height: auto;
+}
+
+/* Cover the number printed along the bottom of the logo. */
+.logo-phone-link {
+    position: absolute;
+    top: 82%;
+    right: 25%;
+    bottom: 0;
+    left: 40%;
+    min-height: 30px;
 }
 
 .main-nav ul {
@@ -140,7 +150,8 @@ body {
     font-size: 16px;
 }
 
-.phone-link:focus {
+.phone-link:focus,
+.logo-phone-link:focus {
     outline: 2px solid var(--primary-color);
     outline-offset: 4px;
     border-radius: 2px;
