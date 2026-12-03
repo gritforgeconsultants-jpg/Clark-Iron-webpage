@@ -43,6 +43,7 @@
 
     <link rel="stylesheet" href="css/styles.css?v=2">
     <link rel="stylesheet" href="css/kinetic.css?v=orbit-3">
+    <link rel="stylesheet" href="css/site-chat.css?v=1">
 
     <!-- Structured Data / Schema.org -->
     <script type="application/ld+json">
@@ -466,7 +467,7 @@
                     <h3>Request a Bid</h3>
                     <p class="contact-role">Arron — Lead Estimator</p>
                     <p class="contact-desc">Send plans, addenda, and bid dates. We'll confirm scope and turnaround.</p>
-                    <a href="mailto:arron@clarkironerectors.com?subject=Bid%20Request" class="btn btn-primary">EMAIL ARRON</a>
+                    <a href="mailto:arron@clarkironerectors.com?subject=Bid%20Request" class="btn btn-primary" data-chat-contact="bid">EMAIL ARRON</a>
                 </div>
 
                 <div class="contact-card">
@@ -474,7 +475,7 @@
                     <h3>Work With Clark Iron</h3>
                     <p class="contact-role">Sean — Owner</p>
                     <p class="contact-desc">General contractors and owners looking to partner with Clark Iron on upcoming projects.</p>
-                    <a href="mailto:sean@clarkironerectors.com?subject=Partnership%20Inquiry" class="btn btn-primary">EMAIL SEAN</a>
+                    <a href="mailto:sean@clarkironerectors.com?subject=Partnership%20Inquiry" class="btn btn-primary" data-chat-contact="partnership">EMAIL SEAN</a>
                 </div>
 
                 <div class="contact-card">
@@ -482,7 +483,7 @@
                     <h3>Field Operations &amp; Supply</h3>
                     <p class="contact-role">Troy — Field Operations</p>
                     <p class="contact-desc">Mid-project steel needs, site visits, or distributors and fabricators looking to connect.</p>
-                    <a href="mailto:troy@clarkironerectors.com?subject=Field%20Operations%20Inquiry" class="btn btn-primary">EMAIL TROY</a>
+                    <a href="mailto:troy@clarkironerectors.com?subject=Field%20Operations%20Inquiry" class="btn btn-primary" data-chat-contact="field">EMAIL TROY</a>
                 </div>
 
                 <div class="contact-card">
@@ -490,12 +491,12 @@
                     <h3>On the Jobsite</h3>
                     <p class="contact-role">Oso — Senior Superintendent</p>
                     <p class="contact-desc">Erection sequencing, crane picks, and day-to-day coordination with your site super once steel is moving.</p>
-                    <a href="mailto:oso@clarkironerectors.com?subject=Jobsite%20Coordination" class="btn btn-primary">EMAIL OSO</a>
+                    <a href="mailto:oso@clarkironerectors.com?subject=Jobsite%20Coordination" class="btn btn-primary" data-chat-contact="jobsite">EMAIL OSO</a>
                 </div>
             </div>
 
             <div class="cta-buttons">
-                <a href="tel:+17374273867" class="btn btn-secondary">CALL (737) 427-3867</a>
+                <a href="tel:+17374273867" class="btn btn-secondary" data-chat-contact="phone">CALL (737) 427-3867</a>
             </div>
 
             <p class="cta-reassurance">Commercial steel work requires clarity — we make that the default.</p>
@@ -539,7 +540,41 @@
         </div>
     </footer>
 
+    <button type="button" id="site-chat-launch" class="site-chat-launch" aria-haspopup="dialog" aria-controls="site-chat" data-endpoint="https://website-chat-production-e0509078.up.railway.app/api/chat" hidden>Ask Clark Iron</button>
+    <dialog id="site-chat" class="site-chat" aria-labelledby="site-chat-title">
+        <div class="site-chat-header">
+            <div>
+                <h2 id="site-chat-title">Ask Clark Iron</h2>
+                <p>AI assistant for services and bids</p>
+            </div>
+            <button type="button" id="site-chat-close" class="site-chat-close" aria-label="Close chat" autofocus>×</button>
+        </div>
+        <div id="site-chat-scroll" class="site-chat-scroll">
+            <div id="site-chat-messages" class="site-chat-messages" role="log" aria-label="Chat messages" aria-live="polite">
+                <p class="site-chat-message">How can I help with your project?</p>
+            </div>
+            <div id="site-chat-suggestions" class="site-chat-suggestions">
+                <button type="button">What services do you offer?</button>
+                <button type="button">How do I request a bid?</button>
+            </div>
+        </div>
+        <form id="site-chat-form" class="site-chat-form">
+            <label for="site-chat-question" class="site-chat-label">Your question</label>
+            <div class="site-chat-composer">
+                <input id="site-chat-question" name="question" type="text" maxlength="900" placeholder="Ask about your project" autocomplete="off" required>
+                <button type="submit">Send</button>
+            </div>
+            <p id="site-chat-status" class="site-chat-status" role="status"></p>
+        </form>
+        <div class="site-chat-contact">
+            <p>Send plans and addenda by email.</p>
+            <a id="site-chat-email">Email estimating</a>
+            <a id="site-chat-phone">Call Clark Iron</a>
+        </div>
+    </dialog>
+
     <script src="js/main.js"></script>
+    <script type="module" src="js/site-chat.js?v=1"></script>
     <script type="module" src="js/kinetic/load.js?v=orbit-3"></script>
 </body>
 </html>

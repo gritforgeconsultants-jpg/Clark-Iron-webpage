@@ -31,10 +31,14 @@ This homepage is built with a **GC-first approach** — designed to speak direct
 
 2. **Open in browser:**
    - Simply open `index.html`
-   - Or run local server: `python3 -m http.server 8000`
+   - For the website assistant, run `node --env-file=.env.local agent/server.mjs` with Node 22 or later and open `http://127.0.0.1:8080/`.
 
 3. **Customize contact info:**
    - Update phone, email, location in `index.html`
+
+Set `ANTHROPIC_API_KEY` in the local `.env.local` file to preview with Claude. The default is Claude Haiku 5.5, and `CLAUDE_MODEL` can override it. The server can also use `OPENAI_API_KEY` when the Claude key is absent.
+
+For Railway, deploy the `agent/` directory as the service root and set `ANTHROPIC_API_KEY` as a private service variable. The API exposes `/health` and `/api/chat`. Use `CHAT_CLIENT_IP_HEADER=x-real-ip` with Railway's public proxy. Point `data-endpoint` on `#site-chat-launch` at the service's HTTPS `/api/chat` endpoint to enable chat on GitHub Pages. Each server instance has a configurable `CHAT_DAILY_LIMIT`.
 
 ## 📁 Structure
 Clark-Iron-webpage/

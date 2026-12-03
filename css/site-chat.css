@@ -1,0 +1,201 @@
+.site-chat-launch {
+    position: fixed;
+    z-index: 110;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    padding: 12px 20px;
+    border: 1px solid var(--primary-dark);
+    border-radius: 999px;
+    background: var(--primary-color);
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    box-shadow: 0 6px 20px #1a1a1a33;
+    cursor: pointer;
+}
+
+.site-chat {
+    position: fixed;
+    inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+    margin: 0;
+    width: min(390px, calc(100% - 32px));
+    height: min(550px, calc(100vh - 32px));
+    height: min(550px, calc(100dvh - 32px));
+    max-height: calc(100% - 32px);
+    overflow: hidden;
+    border: 1px solid #dedede;
+    border-radius: 18px;
+    color: var(--secondary-color);
+    background: var(--white);
+    box-shadow: 0 16px 50px #1a1a1a44;
+}
+
+.site-chat[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+
+.site-chat::backdrop {
+    background: #18181845;
+}
+
+.site-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px 13px;
+    border-top: 4px solid var(--primary-color);
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.site-chat-header h2 {
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+.site-chat-header p,
+.site-chat-contact p {
+    color: #555;
+    font-size: 13px;
+}
+
+.site-chat-close {
+    width: 44px;
+    min-height: 44px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: var(--light-gray);
+    color: var(--secondary-color);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.site-chat-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+}
+
+.site-chat-messages {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+}
+
+.site-chat-message {
+    width: fit-content;
+    max-width: 91%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--light-gray);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.site-chat-message--visitor {
+    justify-self: end;
+    background: var(--secondary-color);
+    color: var(--white);
+}
+
+.site-chat-message a {
+    display: block;
+    margin-top: 7px;
+}
+
+.site-chat-suggestions {
+    margin-top: 12px;
+}
+
+.site-chat-suggestions button {
+    margin: 0 4px 6px 0;
+    min-height: 38px;
+    padding: 3px 10px;
+    border: 1px solid #b7b7b7;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--secondary-color);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.site-chat-form {
+    padding: 11px 14px 0;
+    border-top: 1px solid #e6e6e6;
+}
+
+.site-chat-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.site-chat-composer {
+    display: flex;
+    gap: 7px;
+}
+
+.site-chat-composer input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #898989;
+    border-radius: 8px;
+    color: var(--secondary-color);
+    background: var(--white);
+    font: inherit;
+    font-size: 16px;
+}
+
+.site-chat-composer button {
+    min-height: 44px;
+    padding: 5px 13px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--primary-color);
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.site-chat-composer button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.site-chat-status {
+    min-height: 16px;
+    color: #555;
+    font-size: 12px;
+}
+
+.site-chat-contact {
+    padding: 8px 14px 12px;
+    border-top: 1px solid #e6e6e6;
+    background: #fafafa;
+}
+
+.site-chat-contact a {
+    display: inline-block;
+    margin: 3px 14px 0 0;
+}
+
+.site-chat a {
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-underline-offset: 2px;
+}
+
+.site-chat :focus-visible,
+.site-chat-launch:focus-visible {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+}

@@ -1,0 +1,9 @@
+FROM node:24-alpine
+
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --chown=node:node claude.mjs openai.mjs reply.mjs server.mjs ./
+USER node
+
+EXPOSE 8080
+CMD ["node", "server.mjs"]
