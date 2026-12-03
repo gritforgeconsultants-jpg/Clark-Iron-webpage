@@ -41,9 +41,9 @@
     <!-- Sitemap -->
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 
-    <link rel="stylesheet" href="css/styles.css?v=2">
+    <link rel="stylesheet" href="css/styles.css?v=3">
     <link rel="stylesheet" href="css/kinetic.css?v=orbit-3">
-    <link rel="stylesheet" href="css/site-chat.css?v=1">
+    <link rel="stylesheet" href="css/site-chat.css?v=2">
 
     <!-- Structured Data / Schema.org -->
     <script type="application/ld+json">
@@ -121,8 +121,8 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Rooftop Equipment & Opening Support Steel",
-              "description": "RTU/DOAS/MAU supports, curb framing, joist reinforcement, headers, and roof opening support steel."
+              "name": "Rooftop Units & Support Steel",
+              "description": "Commercial rooftop unit installation and repair scopes, equipment supports, curb framing, joist reinforcement, headers, and roof opening support steel."
             }
           },
           {
@@ -310,35 +310,70 @@
                 </div>
 
                 <div class="service-card">
-                    <h3>Rooftop Equipment & Opening Support Steel</h3>
-                    <p>RTU/DOAS/MAU supports, curb framing, joist reinforcement, headers, and roof opening support steel.</p>
+                    <h3>Rooftop Units &amp; Support Steel</h3>
+                    <p>Commercial rooftop unit installation and repair, plus equipment supports, curb framing, joist reinforcement, headers, and roof opening support steel.</p>
+                    <a href="#roof-support-photo" class="section-link" data-chat-action="roof-support-photo">See rooftop support steel</a>
                 </div>
 
                 <div class="service-card">
                     <h3>PEMB Steel Erection</h3>
                     <p>Erection-only scopes for PEMB packages provided by others, including mezzanine framing and field install.</p>
+                    <a href="#pemb-erection-photos" class="section-link" data-chat-action="pemb-photos">See PEMB erection photos</a>
                 </div>
 
                 <div class="service-card">
                     <h3>Tilt-Wall</h3>
                     <p>Tilt-wall panel erection, bracing, and connection installation for commercial and industrial projects.</p>
+                    <a href="#tilt-wall-photo" class="section-link" data-chat-action="tilt-wall-photos">See tilt-wall erection</a>
+                </div>
+            </div>
+
+            <div class="service-photos">
+                <h3>Project Photos</h3>
+                <div class="service-photo-grid">
+                    <figure id="tilt-wall-photo" class="service-photo" tabindex="-1">
+                        <a href="images/crane-precast-hero.webp">
+                            <img src="images/crane-precast-hero.webp" width="900" height="675" loading="lazy" decoding="async" alt="A mobile crane beside erected, braced concrete wall panels">
+                        </a>
+                        <figcaption>Tilt-wall panel erection</figcaption>
+                    </figure>
+                    <figure id="roof-support-photo" class="service-photo" tabindex="-1">
+                        <a href="images/rtu-roof-opening-steel.webp">
+                            <img src="images/rtu-roof-opening-steel.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Red steel framing around two roof openings between joists">
+                        </a>
+                        <figcaption>Rooftop equipment opening and support steel</figcaption>
+                    </figure>
+                </div>
+                <div id="pemb-erection-photos" class="service-photo-grid" role="group" aria-label="PEMB erection photos" tabindex="-1">
+                    <figure class="service-photo">
+                        <a href="images/pemb-steel-frame.webp">
+                            <img src="images/pemb-steel-frame.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Steel bays with diagonal bracing and roof purlins above a concrete slab">
+                        </a>
+                        <figcaption>Pre-engineered metal building frame</figcaption>
+                    </figure>
+                    <figure class="service-photo">
+                        <a href="images/pemb-erection-in-progress.webp">
+                            <img src="images/pemb-erection-in-progress.webp" width="1280" height="960" loading="lazy" decoding="async" alt="A crew and lifts on the slab beneath a steel building frame under construction">
+                        </a>
+                        <figcaption>PEMB erection in progress</figcaption>
+                    </figure>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- SECTION 4: WORKFORCE CERTIFICATIONS -->
-    <section id="workforce-certifications" class="for-gcs">
+    <section id="workforce-certifications" class="for-gcs" tabindex="-1" aria-labelledby="workforce-certifications-heading">
         <div class="container">
-            <h2>Workforce Certifications &amp; Compliance</h2>
+            <h2 id="workforce-certifications-heading">Workforce Certifications &amp; Compliance</h2>
             <p class="gc-subhead">Clark Iron maintains a certified workforce ready for commercial and federal construction projects, including work under EM 385 and OSHA standards.</p>
 
             <div class="gc-content">
                 <div class="gc-column">
                     <p class="column-header">Our team maintains the following qualifications:</p>
                     <ul class="gc-list" aria-label="Workforce certifications and compliance qualifications">
-                        <li>OSHA 10 certified personnel</li>
-                        <li>OSHA 30 certified personnel</li>
+                        <li>OSHA 10-hour Outreach training</li>
+                        <li>OSHA 30-hour Outreach training</li>
                         <li>EM 385 safety compliance training</li>
                         <li>Fall protection certified crews</li>
                         <li>Scaffolding certified personnel</li>
@@ -382,6 +417,7 @@
 
             <div class="gc-closer">
                 <p>If something isn't defined, we surface it early — so your schedule doesn't pay the price later.</p>
+                <a href="#workforce-certifications" class="section-link" data-chat-action="certifications">View workforce certifications</a>
             </div>
         </div>
     </section>
@@ -467,7 +503,7 @@
                     <h3>Request a Bid</h3>
                     <p class="contact-role">Arron — Lead Estimator</p>
                     <p class="contact-desc">Send plans, addenda, and bid dates. We'll confirm scope and turnaround.</p>
-                    <a href="mailto:arron@clarkironerectors.com?subject=Bid%20Request" class="btn btn-primary" data-chat-contact="bid">EMAIL ARRON</a>
+                    <a href="mailto:arron@clarkironerectors.com?subject=Bid%20Request" class="btn btn-primary" data-chat-contact="bid" data-chat-label="Email Estimating">EMAIL ARRON</a>
                 </div>
 
                 <div class="contact-card">
@@ -475,7 +511,7 @@
                     <h3>Work With Clark Iron</h3>
                     <p class="contact-role">Sean — Owner</p>
                     <p class="contact-desc">General contractors and owners looking to partner with Clark Iron on upcoming projects.</p>
-                    <a href="mailto:sean@clarkironerectors.com?subject=Partnership%20Inquiry" class="btn btn-primary" data-chat-contact="partnership">EMAIL SEAN</a>
+                    <a href="mailto:sean@clarkironerectors.com?subject=Partnership%20Inquiry" class="btn btn-primary" data-chat-contact="partnership" data-chat-label="Email Sean">EMAIL SEAN</a>
                 </div>
 
                 <div class="contact-card">
@@ -483,7 +519,8 @@
                     <h3>Field Operations &amp; Supply</h3>
                     <p class="contact-role">Troy — Field Operations</p>
                     <p class="contact-desc">Mid-project steel needs, site visits, or distributors and fabricators looking to connect.</p>
-                    <a href="mailto:troy@clarkironerectors.com?subject=Field%20Operations%20Inquiry" class="btn btn-primary" data-chat-contact="field">EMAIL TROY</a>
+                    <a href="mailto:troy@clarkironerectors.com?subject=Field%20Operations%20Inquiry" class="btn btn-primary" data-chat-contact="field" data-chat-label="Email Troy">EMAIL TROY</a>
+                    <a href="mailto:troy@clarkironerectors.com?subject=Certificate%20of%20Insurance%20Request" class="contact-card-link" data-chat-action="coi" data-chat-label="Request a COI from Operations">Request a COI</a>
                 </div>
 
                 <div class="contact-card">
@@ -491,12 +528,12 @@
                     <h3>On the Jobsite</h3>
                     <p class="contact-role">Oso — Senior Superintendent</p>
                     <p class="contact-desc">Erection sequencing, crane picks, and day-to-day coordination with your site super once steel is moving.</p>
-                    <a href="mailto:oso@clarkironerectors.com?subject=Jobsite%20Coordination" class="btn btn-primary" data-chat-contact="jobsite">EMAIL OSO</a>
+                    <a href="mailto:oso@clarkironerectors.com?subject=Jobsite%20Coordination" class="btn btn-primary" data-chat-contact="jobsite" data-chat-label="Email Oso">EMAIL OSO</a>
                 </div>
             </div>
 
             <div class="cta-buttons">
-                <a href="tel:+17374273867" class="btn btn-secondary" data-chat-contact="phone">CALL (737) 427-3867</a>
+                <a href="tel:+17374273867" class="btn btn-secondary" data-chat-contact="phone" data-chat-label="Call Clark Iron">CALL (737) 427-3867</a>
             </div>
 
             <p class="cta-reassurance">Commercial steel work requires clarity — we make that the default.</p>
@@ -545,23 +582,26 @@
         <div class="site-chat-header">
             <div>
                 <h2 id="site-chat-title">Ask Clark Iron</h2>
-                <p>AI assistant for services and bids</p>
+                <p>AI assistant for GCs and project teams</p>
             </div>
             <button type="button" id="site-chat-close" class="site-chat-close" aria-label="Close chat" autofocus>×</button>
         </div>
         <div id="site-chat-scroll" class="site-chat-scroll">
             <div id="site-chat-messages" class="site-chat-messages" role="log" aria-label="Chat messages" aria-live="polite">
-                <p class="site-chat-message">How can I help with your project?</p>
+                <p class="site-chat-message">What scope do you need priced? Ask about erection, rooftop units, or prequalification.</p>
             </div>
             <div id="site-chat-suggestions" class="site-chat-suggestions">
-                <button type="button">What services do you offer?</button>
+                <button type="button">Do you erect tilt-wall panels?</button>
+                <button type="button">Do you install and repair RTUs?</button>
+                <button type="button">Can you provide a COI?</button>
+                <button type="button">What OSHA training do your crews have?</button>
                 <button type="button">How do I request a bid?</button>
             </div>
         </div>
         <form id="site-chat-form" class="site-chat-form">
             <label for="site-chat-question" class="site-chat-label">Your question</label>
             <div class="site-chat-composer">
-                <input id="site-chat-question" name="question" type="text" maxlength="900" placeholder="Ask about your project" autocomplete="off" required>
+                <input id="site-chat-question" name="question" type="text" maxlength="900" placeholder="Ask about scope or a bid" autocomplete="off" required>
                 <button type="submit">Send</button>
             </div>
             <p id="site-chat-status" class="site-chat-status" role="status"></p>
@@ -574,7 +614,7 @@
     </dialog>
 
     <script src="js/main.js"></script>
-    <script type="module" src="js/site-chat.js?v=1"></script>
+    <script type="module" src="js/site-chat.js?v=2"></script>
     <script type="module" src="js/kinetic/load.js?v=orbit-3"></script>
 </body>
 </html>

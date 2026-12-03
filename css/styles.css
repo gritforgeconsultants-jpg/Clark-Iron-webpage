@@ -425,6 +425,71 @@ body {
     line-height: 1.6;
 }
 
+.section-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--primary-dark);
+    font-weight: 650;
+    text-underline-offset: 3px;
+}
+
+.service-photos {
+    margin-top: 48px;
+}
+
+.service-photos h3 {
+    margin-bottom: 16px;
+    color: var(--secondary-color);
+    font-size: 24px;
+}
+
+.service-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+}
+
+.service-photo-grid + .service-photo-grid {
+    margin-top: 16px;
+}
+
+.service-photo {
+    overflow: hidden;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    background: var(--light-gray);
+}
+
+.service-photo a,
+.service-photo img {
+    display: block;
+}
+
+.service-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.service-photo figcaption {
+    padding: 10px 14px;
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.service-photos [id],
+#workforce-certifications {
+    scroll-margin-top: 164px;
+}
+
+@media (max-width: 768px) {
+    .service-photos [id],
+    #workforce-certifications {
+        scroll-margin-top: 260px;
+    }
+}
+
 /* === SECTION 4: FOR GENERAL CONTRACTORS === */
 .for-gcs {
     padding: var(--section-padding);
@@ -669,6 +734,13 @@ body {
 
 .contact-card .btn {
     align-self: flex-start;
+}
+
+.contact-card-link {
+    margin-top: 12px;
+    color: var(--white);
+    font-weight: 650;
+    text-underline-offset: 3px;
 }
 
 .cta-buttons {

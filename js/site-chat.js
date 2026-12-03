@@ -12,37 +12,49 @@ if (endpoint && typeof document.querySelector('#site-chat')?.showModal === 'func
     const input = document.querySelector('#site-chat-question');
     const send = form.querySelector('button[type="submit"]');
     const status = document.querySelector('#site-chat-status');
-    const contacts = new Map([...document.querySelectorAll('[data-chat-contact]')].map(link => [
-        link.dataset.chatContact,
-        link.href,
+    const header = document.querySelector('.site-header');
+    const actionLinks = new Map([...document.querySelectorAll('[data-chat-contact], [data-chat-action]')].map(link => [
+        link.dataset.chatAction ?? link.dataset.chatContact,
+        link,
     ]));
-    const contactLabels = {
-        bid: 'Email Arron about a bid',
-        partnership: 'Email Sean',
-        field: 'Email Troy',
-        jobsite: 'Email Oso',
-        phone: 'Call Clark Iron',
-    };
     let messages = [];
     let sending = false;
 
-    document.querySelector('#site-chat-email').href = contacts.get('bid');
-    document.querySelector('#site-chat-phone').href = contacts.get('phone');
+    document.querySelector('#site-chat-email').href = actionLinks.get('bid').href;
+    document.querySelector('#site-chat-phone').href = actionLinks.get('phone').href;
     launch.hidden = false;
 
-    launch.addEventListener('click', () => chat.showModal());
+    launch.addEventListener('click', () => {
+        launch.focus({ preventScroll: true });
+        chat.showModal();
+    });
     close.addEventListener('click', () => chat.close());
-    chat.addEventListener('close', () => launch.focus());
 
-    function appendMessage(text, fromVisitor = false, route) {
+    messageList.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const target = document.getElementById(link.hash.slice(1));
+        if (target) {
+            target.style.scrollMarginTop = `${header.offsetHeight + 12}px`;
+            chat.close();
+        }
+    });
+
+    function appendMessage(text, fromVisitor = false, actions = []) {
         const message = document.createElement('p');
         message.className = fromVisitor ? 'site-chat-message site-chat-message--visitor' : 'site-chat-message';
         message.textContent = text;
-        if (contacts.has(route)) {
-            const link = document.createElement('a');
-            link.href = contacts.get(route);
-            link.textContent = contactLabels[route];
-            message.append(link);
+        const sources = actions.map(action => actionLinks.get(action)).filter(Boolean);
+        if (sources.length) {
+            const links = document.createElement('span');
+            links.className = 'site-chat-actions';
+            for (const source of sources) {
+                const link = document.createElement('a');
+                link.setAttribute('href', source.getAttribute('href'));
+                link.textContent = source.dataset.chatLabel ?? source.textContent.trim();
+                links.append(link);
+            }
+            message.append(links);
         }
         messageList.append(message);
         scrollArea.scrollTop = scrollArea.scrollHeight;
@@ -69,7 +81,8 @@ if (endpoint && typeof document.querySelector('#site-chat')?.showModal === 'func
             });
             const result = await response.json();
             if (!response.ok || typeof result.answer !== 'string') throw new Error(result.error);
-            appendMessage(result.answer, false, result.route);
+            const actions = Array.isArray(result.actions) ? result.actions : [result.route];
+            appendMessage(result.answer, false, actions);
             messages = [...next, { role: 'assistant', text: result.answer }];
         } catch (error) {
             const unavailable = 'Chat is temporarily unavailable. You can still email or call the team below.';

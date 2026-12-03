@@ -102,9 +102,17 @@
     color: var(--white);
 }
 
-.site-chat-message a {
-    display: block;
+.site-chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
     margin-top: 7px;
+}
+
+.site-chat-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
 }
 
 .site-chat-suggestions {
