@@ -478,13 +478,17 @@ body {
     font-weight: 600;
 }
 
+.service-card[id],
 .service-photos [id],
+#estimating,
 #workforce-certifications {
     scroll-margin-top: 164px;
 }
 
 @media (max-width: 768px) {
+    .service-card[id],
     .service-photos [id],
+    #estimating,
     #workforce-certifications {
         scroll-margin-top: 260px;
     }
